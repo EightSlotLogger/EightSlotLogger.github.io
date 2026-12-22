@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Eight-Slot Logger — Live Systematic US Equity Log</title>
+  <meta name="description" content="Systematic 8-slot US equity portfolio tracked in public. Percentage-only TWR ledger updated Saturdays 12:00 PM EST."/>
+  <style>
+    :root {
+      --bg: #0E1117;
+      --surface: #141821;
+      --border: #232A38;
+      --text: #E5E7EB;
+      --muted: #94A3B8;
+      --emerald: #14B88A;
+      --amber: #EAB308;
+      --ivory: #E5E7EB;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      padding: 40px 20px 64px;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 16px; }
+    .avatar { width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--border); }
+    h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 3px; }
+    .links { display: flex; gap: 10px; }
+    .links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .links a:hover { border-color: var(--emerald); color: var(--emerald); }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 28px 0;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 16px;
+    }
+    .kpi-label { color: var(--muted); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .kpi-val { font-size: 24px; font-weight: 700; margin-top: 6px; }
+    .pos { color: var(--emerald); }
+    .neg { color: #F87171; }
+    section { margin-top: 32px; }
+    h2 {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .grid8 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .slot {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--emerald);
+      padding: 18px 14px;
+    }
+    .slot-winner { border-top-color: #F97316; }
+    .slot-half { border-top-color: var(--amber); }
+    .slot-tbill { border-top-color: var(--ivory); opacity: 0.85; }
+    .slot-sym { font-size: 20px; font-weight: 700; letter-spacing: 0.02em; }
+    .slot-tag { font-size: 11px; color: var(--muted); margin-top: 6px; letter-spacing: 0.04em; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 18px;
+    }
+    .therm {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .archive { list-style: none; }
+    .archive li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .archive li:last-child { border-bottom: none; }
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    @media (max-width: 720px) {
+      .kpis, .grid8 { grid-template-columns: repeat(2, 1fr); }
+      .therm { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="avatar.jpg" alt="Eight-Slot Logger emblem" class="avatar"/>
+        <div>
+          <h1>Eight-Slot Logger</h1>
+          <div class="sub">Systematic 8-slot US equity portfolio · Updated Saturdays 12:00 PM EST</div>
+        </div>
+      </div>
+      <div class="links">
+        <a href="https://www.threads.net/@eightslotlogger" target="_blank" rel="noopener">Threads</a>
+        <a href="https://bsky.app/profile/eightslotlogger.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+      </div>
+    </header>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-label">Live TWR (Since Nov 24, 2026)</div>
+        <div class="kpi-val mono pos">+0.31%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">SPY Benchmark</div>
+        <div class="kpi-val mono">+1.77%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">QQQ Benchmark</div>
+        <div class="kpi-val mono">+6.25%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">System Posture</div>
+        <div class="kpi-val" style="color:#EAB308;font-size:19px;">DEFENSIVE</div>
+      </div>
+    </div>
+
+    <section>
+      <h2>
+        <span>8-Slot Live Board (6.5/8 Active · 1.5 T-Bills)</span>
+        <span class="mono">As of Dec 21, 2026</span>
+      </h2>
+      <div class="grid8">
+        <div class="slot slot-full"><div class="slot-sym">CRWD</div><div class="slot-tag">FULL · 1.0 SLOT</div></div><div class="slot slot-full"><div class="slot-sym">MA</div><div class="slot-tag">FULL · 1.0 SLOT</div></div><div class="slot slot-full"><div class="slot-sym">V</div><div class="slot-tag">FULL · 1.0 SLOT</div></div><div class="slot slot-full"><div class="slot-sym">KO</div><div class="slot-tag">FULL · 1.0 SLOT</div></div><div class="slot slot-full"><div class="slot-sym">LLY</div><div class="slot-tag">FULL · 1.0 SLOT</div></div><div class="slot slot-full"><div class="slot-sym">PG</div><div class="slot-tag">FULL · 1.0 SLOT</div></div><div class="slot slot-half"><div class="slot-sym">PANW</div><div class="slot-tag">HALF · 0.5 SLOT</div></div><div class="slot slot-tbill"><div class="slot-sym">T-BILLS</div><div class="slot-tag">RESERVE BUFFER</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>
+        <span>Cumulative Time-Weighted Return (TWR %)</span>
+        <span class="mono">Cashflow-Adjusted · Nov 24, 2026 – Dec 21, 2026</span>
+      </h2>
+      <div class="card">
+        <svg viewBox="0 0 840 290" width="100%" height="auto" role="img" aria-label="Live TWR performance chart">
+  <rect x="0" y="0" width="840" height="290" fill="#111318"/>
+  <line x1="54" y1="254.0" x2="762" y2="254.0" stroke="#1F2430" stroke-width="1"/><text x="46" y="258.0" fill="#64748B" font-size="11" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">-5.8%</text><line x1="54" y1="196.5" x2="762" y2="196.5" stroke="#1F2430" stroke-width="1"/><text x="46" y="200.5" fill="#64748B" font-size="11" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">-2.4%</text><line x1="54" y1="139.0" x2="762" y2="139.0" stroke="#1F2430" stroke-width="1"/><text x="46" y="143.0" fill="#64748B" font-size="11" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">+1.0%</text><line x1="54" y1="81.5" x2="762" y2="81.5" stroke="#1F2430" stroke-width="1"/><text x="46" y="85.5" fill="#64748B" font-size="11" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">+4.4%</text><line x1="54" y1="24.0" x2="762" y2="24.0" stroke="#1F2430" stroke-width="1"/><text x="46" y="28.0" fill="#64748B" font-size="11" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">+7.8%</text>
+  <line x1="54" y1="156.3" x2="762" y2="156.3" stroke="#334155" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <polyline fill="none" stroke="#64748B" stroke-width="1.6" stroke-dasharray="5,4" points="54.0,156.3 98.2,123.0 142.5,108.6 186.8,109.1 231.0,108.3 275.2,134.4 319.5,150.8 363.8,143.2 408.0,142.3 452.2,192.3 496.5,188.1 540.8,206.6 585.0,227.5 629.2,209.6 673.5,155.5 717.8,136.1 762.0,126.4"/>
+  <polyline fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="2,3" points="54.0,156.3 98.2,103.2 142.5,71.7 186.8,81.6 231.0,66.0 275.2,113.1 319.5,140.3 363.8,125.5 408.0,115.0 452.2,170.9 496.5,149.8 540.8,173.0 585.0,187.0 629.2,154.1 673.5,78.7 717.8,50.8 762.0,50.5"/>
+  <polyline fill="none" stroke="#14B88A" stroke-width="2.6" points="54.0,156.3 98.2,123.4 142.5,139.8 186.8,114.1 231.0,93.3 275.2,97.1 319.5,109.5 363.8,84.7 408.0,93.9 452.2,134.8 496.5,153.2 540.8,166.9 585.0,181.4 629.2,173.0 673.5,159.3 717.8,154.8 762.0,151.1"/>
+  <circle cx="762.0" cy="151.1" r="3.5" fill="#14B88A"/>
+  <text x="770.0" y="155.1" fill="#14B88A" font-size="11" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">8-Slot +0.3%</text>
+  <text x="770.0" y="130.4" fill="#94A3B8" font-size="10" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">SPY +1.8%</text>
+  <text x="770.0" y="54.5" fill="#64748B" font-size="10" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">QQQ +6.3%</text>
+  <text x="54.0" y="280" fill="#64748B" font-size="11" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Nov 24</text><text x="408.0" y="280" fill="#64748B" font-size="11" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Dec 09</text><text x="762.0" y="280" fill="#64748B" font-size="11" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">Dec 21</text>
+</svg>
+      </div>
+    </section>
+
+    <section>
+      <h2><span>Broad-Market Index Thermometer</span></h2>
+      <div class="therm">
+        <div class="kpi">
+          <div class="kpi-label">Systematic Index DCA Pace</div>
+          <div class="kpi-val mono" style="font-size:18px;">1.5x baseline</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">QQQ Drawdown from 52W High</div>
+          <div class="kpi-val mono" style="font-size:18px;">-10.8%</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Bear Trend Hedge</div>
+          <div class="kpi-val mono" style="font-size:18px;">ACTIVE (Defensive)</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span>Public Log Archive</span></h2>
+      <div class="card">
+        <ul class="archive">
+          <li><span class="mono">Dec 21, 2026</span> — Live board active (Week 4)</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <span>Automated research log only. Percentage-only TWR accounting. Not financial advice.</span>
+      <span class="mono">Week 4 · Dec 21, 2026</span>
+    </footer>
+  </div>
+</body>
+</html>
